@@ -71,7 +71,7 @@ export function FractionMasterApp() {
         <section role="tabpanel" id={`panel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
           {activeTab === "learn" && <PracticePanel onScore={(pts) => setScore((s) => s + pts)} />}
           {activeTab === "calculator" && <CalculatorPanel />}
-          {activeTab === "assessment" && <AssessmentPanel />}
+          {activeTab === "assessment" && <AssessmentPanel onScore={(pts) => setScore((s) => s + pts)} />}
         </section>
       </main>
     </div>
