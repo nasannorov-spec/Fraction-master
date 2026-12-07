@@ -33,7 +33,7 @@ export function FractionMasterApp() {
             </span>
             <div>
               <h1 className="text-balance text-xl font-bold">Fraction Master — Энгийн бутархай</h1>
-              <p className="text-sm opacity-80">192 сургууль • 6-р ангийн математикийн интерактив сургалт</p>
+              <p className="text-sm opacity-80">НЕБ-ын 192 дугаар сургууль • 6-р ангийн математикийн интерактив сургалт</p>
             </div>
           </div>
           <p className="rounded-full bg-primary-foreground/15 px-4 py-1.5 text-sm font-semibold" aria-live="polite">
@@ -71,7 +71,7 @@ export function FractionMasterApp() {
         <section role="tabpanel" id={`panel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
           {activeTab === "learn" && <PracticePanel onScore={(pts) => setScore((s) => s + pts)} />}
           {activeTab === "calculator" && <CalculatorPanel />}
-          {activeTab === "assessment" && <AssessmentPanel />}
+          {activeTab === "assessment" && <AssessmentPanel onScore={(pts) => setScore((s) => s + pts)} />}
         </section>
       </main>
     </div>

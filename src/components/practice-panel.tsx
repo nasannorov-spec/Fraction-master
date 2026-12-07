@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Lightbulb, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Lightbulb, Shuffle, XCircle } from "lucide-react";
 import { areAnswersMathematicallyEqual, parseFractionString } from "@/lib/math/fractionEngine";
 import { PRACTICE_PROBLEMS } from "@/lib/practice-problems";
 
@@ -38,20 +38,51 @@ export function PracticePanel({ onScore }: { onScore: (points: number) => void }
     }
   }
 
-  function handleNext() {
+  function goTo(index: number) {
+    const total = PRACTICE_PROBLEMS.length;
     setFeedback(null);
     setShowHint(false);
     setStudentAnswer("");
-    setCurrentIdx((prev) => (prev + 1) % PRACTICE_PROBLEMS.length);
+    setCurrentIdx(((index % total) + total) % total);
+  }
+
+  function handleNext() {
+    goTo(currentIdx + 1);
   }
 
   return (
     <div className="flex flex-col gap-5 rounded-lg border border-border bg-card p-6 text-card-foreground">
-      <div className="flex items-center justify-between text-sm font-medium text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-medium text-muted-foreground">
         <span>
-          Бүлэг {problem.moduleCode} • {problem.levelMn} • {currentIdx + 1}/{PRACTICE_PROBLEMS.length}
+          Бүлэг {problem.moduleCode} • {problem.levelMn} • {currentIdx + 1}/{PRACTICE_PROBLEMS.length} •{" "}
+          {problem.points} оноо
         </span>
-        <span>{problem.points} оноо</span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => goTo(currentIdx - 1)}
+            aria-label="Өмнөх бодлого"
+            className="rounded-md p-1.5 hover:bg-muted"
+          >
+            <ChevronLeft className="size-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(Math.floor(Math.random() * PRACTICE_PROBLEMS.length))}
+            className="flex items-center gap-1.5 rounded-md px-2 py-1.5 hover:bg-muted"
+          >
+            <Shuffle className="size-4" aria-hidden="true" />
+            <span>Санамсаргүй</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(currentIdx + 1)}
+            aria-label="Дараагийн бодлого"
+            className="rounded-md p-1.5 hover:bg-muted"
+          >
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <h2 className="text-pretty text-lg font-bold">{problem.promptMn}</h2>
